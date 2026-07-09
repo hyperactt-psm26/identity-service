@@ -1,0 +1,29 @@
+services:
+  identity-service:
+    build:
+      context: .
+      target: development
+    container_name: identity-service
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - CA_URL=https://localhost:7054
+      - CA_NAME=ca-hactt
+      - CA_TLS_CERT_PATH=/app/certs/ca-hactt-cert.pem
+      - CA_TLS_VERIFY=true
+      - MSP_ID=HACTTMSP
+      - CA_ADMIN_ENROLLMENT_ID=admin
+      - CA_ADMIN_ENROLLMENT_SECRET=adminpw
+      - DEFAULT_AFFILIATION=org1.department1
+      - CUSTOM_ATTR_PREFIX=hactt
+      - WALLET_PATH=/app/wallet
+      - KAFKA_BROKERS=localhost:9092
+      - KAFKA_CLIENT_ID=identity-service-client
+      - KAFKA_GROUP_ID=ca-identity-group
+      - KAFKA_TOPIC=identity-events
+    command: pnpm run dev
+    volumes:
+      - ./src:/app/src
+      - ./wallet:/app/wallet
+      - ./certs:/app/certs:ro
